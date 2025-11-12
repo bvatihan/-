@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Квест: Мүгедектік</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #87CEFA, #FFD700);
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        max-width: 700px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    h1, h2 {
+        text-align: center;
+        color: #1E90FF;
+    }
+    .question {
+        margin: 20px 0;
+        padding: 15px;
+        background: #f0f8ff;
+        border-radius: 10px;
+    }
+    .options button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background-color: #FFD700;
+        transition: 0.3s;
+    }
+    .options button:hover {
+        background-color: #FFA500;
+        color: #fff;
+    }
+    #result {
+        display: none;
+        text-align: center;
+        margin-top: 30px;
+        font-size: 24px;
+        font-weight: bold;
+        color: #32CD32;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Квест: Мүгедектік 🎯</h1>
+    <div id="quiz">
+        <div class="question" id="q1">
+            <h2>1. Мүгедектік дегеніміз не?</h2>
+            <div class="options">
+                <button onclick="answer('q1', true)">Денсаулық жағдайына байланысты функционалдық шектеулер</button>
+                <button onclick="answer('q1', false)">Күшті спорттық дайындық</button>
+                <button onclick="answer('q1', false)">Бос уақыттағы ойындар</button>
+            </div>
+        </div>
+        <div class="question" id="q2">
+            <h2>2. Мүгедектік себептері қандай?</h2>
+            <div class="options">
+                <button onclick="answer('q2', true)">Туа біткен аурулар, жарақаттар, аурулар</button>
+                <button onclick="answer('q2', false)">Тек спорттық жарақаттар</button>
+                <button onclick="answer('q2', false)">Қоршаған ортаның әдемілігі</button>
+            </div>
+        </div>
+        <div class="question" id="q3">
+            <h2>3. Мүгедектіктің негізгі топтары?</h2>
+            <div class="options">
+                <button onclick="answer('q3', true)">Даму, физикалық, сенсорлық, психикалық</button>
+                <button onclick="answer('q3', false)">Тек физикалық</button>
+                <button onclick="answer('q3', false)">Тек психикалық</button>
+            </div>
+        </div>
+        <div class="question" id="q4">
+            <h2>4. Мүгедектікті қалай анықтайды?</h2>
+            <div class="options">
+                <button onclick="answer('q4', true)">Медициналық сараптама арқылы</button>
+                <button onclick="answer('q4', false)">Жай ғана сыртқы көрініс арқылы</button>
+                <button onclick="answer('q4', false)">Көршілердің пікіріне қарап</button>
+            </div>
+        </div>
+    </div>
+    <div id="result"></div>
+</div>
+
+<script>
+let score = 0;
+
+function answer(questionId, isCorrect) {
+    const q = document.getElementById(questionId);
+    if (isCorrect) score++;
+    q.style.display = 'none';
+    const next = q.nextElementSibling;
+    if (next && next.classList.contains('question')) {
+        next.style.display = 'block';
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    const resultDiv = document.getElementById('result');
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `Сен ${score} дұрыс жауап бердің! 🎉`;
+}
+
+// Скрыть все вопросы кроме первого
+const questions = document.querySelectorAll('.question');
+questions.forEach((q, index) => {
+    if(index !== 0) q.style.display = 'none';
+});
+</script>
+</body>
+</html>
